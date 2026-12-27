@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>手感实验室</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E5A6B}a:hover{color:#123C4A}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2F6473;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1180px; height: 760px; box-sizing: border-box; display: flex; background: #FFFFFF; color: #16262C; font-family: -apple-system, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 14px; line-height: 1.5">
+<div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+<div role="group" aria-label="试哪一种动作" style="flex: none; display: flex; gap: 6px; padding: 14px 16px; border-bottom: 1px solid #E1E8EA"><sc-for list="{{ kinds }}" as="k" hint-placeholder-count="4"><button type="button" onClick="{{ k.go }}" aria-pressed="{{ k.on }}" style="height: 44px; padding: 0 16px; border: 0; border-radius: 11px; background: {{ k.bg }}; color: {{ k.fg }}; font-weight: 600">{{ k.name }}</button></sc-for></div>
+<svg ref="{{ field }}" onClick="{{ onField }}" role="img" aria-label="试验场，点哪里影子光标就去哪里" width="820" height="488" viewBox="0 0 820 488" style="flex: none; display: block; background: #EDF2F3; cursor: crosshair">
+<circle ref="{{ goal }}" cx="560" cy="180" r="24" fill="#FFFFFF" stroke="#2F6473" stroke-width="2"></circle>
+<path ref="{{ path }}" d="" fill="none" stroke="#9FB4BA" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round"></path>
+<path ref="{{ tb }}" d="" fill="#FFD84D" stroke="#FFD84D" stroke-width=".8"></path><path ref="{{ tf }}" d="" fill="#FF5C7A" stroke="#FF5C7A" stroke-width=".8"></path>
+<g ref="{{ ptr }}" transform="translate(180 300)"><path ref="{{ ptrFill }}" d="M1.9 .6C.9-.3-.6 .4-.5 1.8L.9 20.6c.1 1.6 2 2.3 3.1 1.1l4.6-4.9c.5-.5 1.1-.8 1.8-.8l6.7-.2c1.6 0 2.3-2 1.1-3.1Z" fill="#FF5C7A" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" transform="scale(1.35)"></path><sc-if value="{{ dragging }}" hint-placeholder-val="{{ false }}"><rect x="24" y="28" width="64" height="40" rx="8" fill="#FFFFFF" stroke="#9FB4BA"></rect></sc-if></g>
+</svg>
+<div style="flex: 1 1 auto; padding: 16px 20px"><div style="display: flex; justify-content: space-between"><b style="font-weight: 600">这一次的速度</b><span style="color: #55686F; font-variant-numeric: tabular-nums">{{ summary }}</span></div>
+<svg role="img" aria-label="上一次移动的速度曲线，两头慢中间快" width="780" height="112" viewBox="0 0 780 112" style="display: block; margin-top: 8px"><path d="M0 100H780" stroke="#C6D5D9"></path><path ref="{{ curve }}" d="" fill="none" stroke="#123C4A" stroke-width="2.5" stroke-linejoin="round"></path></svg></div>
+</div>
+<aside aria-label="手感指标" style="width: 360px; flex: none; box-sizing: border-box; padding: 20px 24px; border-left: 1px solid #E1E8EA; display: flex; flex-direction: column">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px"><h1 style="margin: 0; font-size: 18px">手感指标</h1><span style="color: #55686F; font-variant-numeric: tabular-nums">{{ count }}</span></div>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="7"><div style="padding: 11px 0; border-bottom: 1px solid #E1E8EA"><div style="display: flex; justify-content: space-between; gap: 12px"><span style="font-weight: 600">{{ r.name }}</span><span style="font-weight: 600; font-variant-numeric: tabular-nums; color: {{ r.color }}">{{ r.got }}</span></div><div style="font-size: 13px; color: #55686F">{{ r.want }}</div></div></sc-for>
+<div style="margin-top: auto; padding-top: 16px; display: flex; gap: 8px"><button type="button" onClick="{{ run }}" style="flex: 1 1 0; height: 48px; border: 0; border-radius: 12px; background: #123C4A; color: #FFFFFF; font-weight: 600">{{ runLabel }}</button><button type="button" onClick="{{ grab }}" style="flex: 1 1 0; height: 48px; border: 1px solid #9FB4BA; border-radius: 12px; background: #FFFFFF; font-weight: 600">假装伸手</button></div>
+</aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1180, "height": 760}}'>
+const LOOK = {
+  idle:   { amp: 4,  freq: .8,  sp: .22, turns: .16, roll: 0,  bias: 0,           half: 5 },
+  listen: { amp: 13, freq: 1.3, sp: 1.5, turns: .12, roll: 0,  bias: 0,           half: 5 },
+  think:  { amp: 4,  freq: 1,   sp: .5,  turns: 1.4, roll: .9, bias: 0,           half: 6 },
+  act:    { amp: 2,  freq: 1,   sp: 2,   turns: 0,   roll: 0,  bias: 0,           half: 2 },
+  yield:  { amp: 0,  freq: 1,   sp: 0,   turns: 0,   roll: 0,  bias: Math.PI,     half: 7 },
+  ask:    { amp: 0,  freq: 1,   sp: 0,   turns: 0,   roll: 0,  bias: 0,           half: 7 },
+  stop:   { amp: 0,  freq: 1,   sp: 0,   turns: 0,   roll: 0,  bias: Math.PI / 2, half: 7 },
+  done:   { amp: 9,  freq: 1,   sp: .7,  turns: 1,   roll: .3, bias: 0,           half: 6 }
+};
+const band = (at, n, half, angle) => {
+  let front = '', back = '', prev = null;
+  for (let i = 0; i <= n; i++) {
+    const u = i / n, p = at(u), q = at(Math.min(1, u + .02)), o = at(Math.max(0, u - .02));
+    let nx = -(q[1] - o[1]), ny = q[0] - o[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+    const c = Math.cos(angle(u)), h = Math.max(.7, half(u) * Math.abs(c));
+    const cur = { a: [p[0] + nx * h, p[1] + ny * h], b: [p[0] - nx * h, p[1] - ny * h], c };
+    if (prev) {
+      const f = (v) => v[0].toFixed(1) + ' ' + v[1].toFixed(1);
+      const quad = 'M' + f(prev.a) + 'L' + f(cur.a) + 'L' + f(cur.b) + 'L' + f(prev.b) + 'Z';
+      if (prev.c + cur.c >= 0) front += quad; else back += quad;
+    }
+    prev = cur;
+  }
+  return [front, back];
+};
+class Ribbon {
+  constructor(mode, box) { this.box = box || { x: 6, w: 72, y: 24, amp: 1, half: 1, n: 40 }; this.look = { ...LOOK[mode] }; this.wave = 0; this.phase = 0; this.f = (el) => { this.fe = el; this.draw(mode, 0); }; this.b = (el) => { this.be = el; this.draw(mode, 0); }; }
+  draw(mode, dt) {
+    if (!this.fe || !this.be) return;
+    const goal = LOOK[mode], L = this.look, k = 1 - Math.exp(-dt / 90), now = performance.now() / 1000;
+    for (const key in goal) L[key] += (goal[key] - L[key]) * k;
+    this.wave += L.sp * dt / 1000 * 6.283;
+    if (goal.roll) this.phase += L.roll * dt / 1000 * 6.283; else this.phase += (Math.round(this.phase / 6.283) * 6.283 - this.phase) * k;
+    const loud = mode === 'listen' ? .3 + .7 * Math.abs(Math.sin(now * 7.3) * Math.sin(now * 3.1 + 1)) : 1;
+    const B = this.box;
+    const at = (u) => [B.x + B.w * u, B.y + B.amp * L.amp * loud * Math.sin(6.283 * L.freq * u - this.wave) * (B.env || Math.sin(Math.PI * (.12 + .88 * u)))];
+    const [f, b] = band(at, B.n, (u) => B.half * L.half * (.55 + .45 * Math.sin(Math.PI * u)), (u) => L.bias + this.phase + L.turns * 6.283 * u);
+    this.fe.setAttribute('d', f); this.be.setAttribute('d', b);
+  }
+}
+class Moving extends DCLogic {
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = () => { cancelAnimationFrame(this.raf); this.raf = 0; if (this.mq.matches) return this.frame(0, performance.now()); let last = performance.now(); const f = (n) => { this.raf = requestAnimationFrame(f); const dt = Math.min(50, n - last); last = n; this.frame(dt, n); }; this.raf = requestAnimationFrame(f); };
+    this.mq.addEventListener('change', this.onMq); this.onMq();
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); this.mq.removeEventListener('change', this.onMq); }
+}
+
+const KINDS = ['随机目标', '路上换目标', '拖拽', '真手来抢'];
+const quint = (p0, v0, a0, p1, T) => { const d = p1 - p0, T2 = T * T, c3 = (20 * d - 12 * v0 * T - 3 * a0 * T2) / (2 * T2 * T), c4 = (-30 * d + 16 * v0 * T + 3 * a0 * T2) / (2 * T2 * T2), c5 = (12 * d - 6 * v0 * T - a0 * T2) / (2 * T2 * T2 * T); return (t) => [p0 + t * (v0 + t * (a0 / 2 + t * (c3 + t * (c4 + t * c5)))), v0 + t * (a0 + t * (3 * c3 + t * (4 * c4 + t * 5 * c5))), a0 + t * (6 * c3 + t * (12 * c4 + t * 20 * c5))]; };
+class Component extends Moving {
+  state = { kind: 0, auto: false, n: 0, stats: null };
+  pos = [180, 300]; vel = [0, 0]; acc = [0, 0]; trail = []; hold = 0; list = []; turned = [];
+  field = (el) => { this.F = el; }; goal = (el) => { this.G = el; }; path = (el) => { this.D = el; }; tf = (el) => { this.a = el; }; tb = (el) => { this.b = el; };
+  ptr = (el) => { this.P = el; }; ptrFill = (el) => { this.Q = el; }; curve = (el) => { this.C = el; };
+  kinds = KINDS.map((name, i) => ({ name, go: () => this.setState({ kind: i }) }));
+  aim(x, y, turn) {
+    x = Math.max(30, Math.min(790, x)); y = Math.max(30, Math.min(458, y));
+    const d = Math.hypot(x - this.pos[0], y - this.pos[1]); if (d < 2) return;
+    this.T = Math.min(350, Math.max(120, 80 + 70 * Math.log2(d / 48 + 1))) / 1000; this.t = 0; this.goalAt = [x, y];
+    this.fx = quint(this.pos[0], this.vel[0], this.acc[0], x, this.T); this.fy = quint(this.pos[1], this.vel[1], this.acc[1], y, this.T);
+    if (turn && this.segs && this.segs.length) this.segs[this.segs.length - 1].t = this.was;
+    if (!turn) { this.segs = []; this.turn = false; this.dist = d; this.start = [...this.pos]; this.cut = this.state.kind === 1 ? .3 + Math.random() * .4 : 2; this.all = 0; } else this.turn = true;
+    this.segs.push({ fx: this.fx, fy: this.fy, t: this.T });
+    this.G && (this.G.setAttribute('cx', x), this.G.setAttribute('cy', y));
+  }
+  onField = (e) => { if (this.hold > 0) return; const r = this.F.getBoundingClientRect(); this.setState({ auto: false }); this.aim((e.clientX - r.left) * 820 / r.width, (e.clientY - r.top) * 488 / r.height, !!this.fx); };
+  run = () => this.setState((s) => ({ auto: !s.auto }));
+  grab = () => { this.hold = 800; this.fx = null; this.vel = [0, 0]; this.acc = [0, 0]; this.Q && this.Q.setAttribute('fill', '#FFD84D'); };
+  frame(dt, now) {
+    if (!this.P) return;
+    const s = this.state;
+    if (this.hold > 0) { this.hold -= dt; if (this.hold <= 0) this.Q.setAttribute('fill', '#FF5C7A'); }
+    else if (this.fx && dt) {
+      this.t += dt / 1000; this.was = this.t; this.all += dt; const t = Math.min(this.T, this.t), X = this.fx(t), Y = this.fy(t);
+      this.pos = [X[0], Y[0]]; this.vel = [X[1], Y[1]]; this.acc = [X[2], Y[2]];
+      if (!this.turn && this.t / this.T > this.cut) this.aim(60 + Math.random() * 700, 50 + Math.random() * 390, true);
+      else if (t >= this.T) this.land();
+    } else if (s.auto) { this.rest = (this.rest || 0) + dt; if (this.rest > 160) { this.rest = 0; if (s.kind === 3 && Math.random() < .3) this.grab(); else this.aim(60 + Math.random() * 700, 50 + Math.random() * 390); } }
+    this.P.setAttribute('transform', 'translate(' + this.pos[0].toFixed(1) + ' ' + this.pos[1].toFixed(1) + ')');
+    this.trail.push([...this.pos, now]); this.trail = this.trail.filter((p) => now - p[2] < 260);
+    const tr = this.trail, a = tr[0], z = tr[tr.length - 1], far = Math.hypot(z[0] - a[0], z[1] - a[1]); let f = '', b = '';
+    if (tr.length > 3 && far > 14) {
+      const len = [0]; for (let i = 1; i < tr.length; i++) len.push(len[i - 1] + Math.hypot(tr[i][0] - tr[i - 1][0], tr[i][1] - tr[i - 1][1]));
+      const all = len[len.length - 1], n = [-(z[1] - a[1]) / far, (z[0] - a[0]) / far];
+      [f, b] = band((u) => { const w = u * all; let i = 1; while (i < len.length - 1 && len[i] < w) i++; const r = (w - len[i - 1]) / ((len[i] - len[i - 1]) || 1), sway = Math.min(16, all * .06) * Math.sin(u * 8 - now / 70) * u * (1 - u) * 3; return [tr[i - 1][0] + (tr[i][0] - tr[i - 1][0]) * r + 6 + n[0] * sway, tr[i - 1][1] + (tr[i][1] - tr[i - 1][1]) * r + 12 + n[1] * sway]; }, 44, (u) => 1.5 + 8.5 * Math.sin(Math.PI * Math.min(1, u * .95 + .05) / 1.35), (u) => (1 - u) * 6.6);
+    }
+    this.a.setAttribute('d', f); this.b.setAttribute('d', b);
+  }
+  land() {
+    const v = []; let at = 0;
+    this.segs.forEach((g) => { for (; at <= g.t; at += 1 / 120) v.push(Math.hypot(g.fx(at)[1], g.fy(at)[1])); at -= g.t; }); v.push(0);
+    const top = Math.max(...v), e = Math.hypot(this.pos[0] - this.goalAt[0], this.pos[1] - this.goalAt[1]);
+    this.C.setAttribute('d', v.map((y, i) => (i ? 'L' : 'M') + (i / (v.length - 1) * 780).toFixed(1) + ' ' + (100 - y / top * 92).toFixed(1)).join(''));
+    const step = (i, T) => Math.abs(v[i] - v[i - 1]) / top; let jump = 0; for (let i = 1; i < v.length; i++) jump = Math.max(jump, step(i));
+    this.D.setAttribute('d', 'M' + this.start.map((q) => q.toFixed(1)).join(' ') + 'L' + this.pos.map((q) => q.toFixed(1)).join(' '));
+    this.list.push([jump, e]); this.list = this.list.slice(-200); this.fx = null; this.vel = [0, 0]; this.acc = [0, 0];
+    this.setState((s) => ({ n: s.n + 1, stats: { d: this.dist, ms: this.all, frames: v.length - 1, jump: Math.max(...this.list.map((q) => q[0])), e: Math.max(...this.list.map((q) => q[1])) } }));
+  }
+  renderVals() {
+    const s = this.state, q = s.stats, none = '还没测', mark = (ok) => (ok ? '#16262C' : '#A3183A');
+    return {
+      field: this.field, onField: this.onField, goal: this.goal, path: this.path, tf: this.tf, tb: this.tb, ptr: this.ptr, ptrFill: this.ptrFill, curve: this.curve, run: this.run, grab: this.grab,
+      dragging: s.kind === 2, runLabel: s.auto ? '停下' : '连着跑', count: s.n + ' 次', summary: q ? Math.round(q.d) + ' 点，' + Math.round(q.ms) + ' 毫秒，' + q.frames + ' 步' : '在上面点一下试试',
+      kinds: this.kinds.map((k, i) => ({ ...k, on: s.kind === i, bg: s.kind === i ? '#123C4A' : '#EDF2F3', fg: s.kind === i ? '#FFFFFF' : '#16262C' })),
+      rows: [
+        { name: '连贯', want: '相邻两帧的速度变化不超过峰值的 25%，换目标时 40%', got: q ? (q.jump * 100).toFixed(0) + '%' : none, color: q ? mark(q.jump <= .4) : '#55686F' },
+        { name: '落点', want: '误差不超过 1 个点', got: q ? q.e.toFixed(2) + ' 点' : none, color: q ? mark(q.e <= 1) : '#55686F' },
+        { name: '事件间隔', want: '95% 落在 8.3 ± 1.5 毫秒', got: none, color: '#55686F' },
+        { name: '起步', want: '不超过 2 帧', got: none, color: '#55686F' },
+        { name: '让开', want: '95% 不超过 10 毫秒', got: none, color: '#55686F' },
+        { name: '不抢', want: '让开以后一个事件都不发', got: none, color: '#55686F' },
+        { name: '不卡键', want: '打断 200 次，没有一次留下按住的键', got: none, color: '#55686F' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

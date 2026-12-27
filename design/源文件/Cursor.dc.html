@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>影子光标</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E5A6B}a:hover{color:#123C4A}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2F6473;outline-offset:2px}
+</style>
+</helmet>
+<div style="width: 1180px; height: 440px; box-sizing: border-box; padding: 40px 48px; background: #FFFFFF; color: #16262C; font-family: -apple-system, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 14px; line-height: 1.55">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 20px">
+<div>
+<svg role="img" aria-label="滑行中的影子光标，身后拖着一条双面绸带" width="100%" viewBox="0 0 200 220" style="display: block; background: #EDF2F3; border-radius: 14px"><path ref="{{ tb }}" d="" fill="#FFD84D" stroke="#FFD84D" stroke-width=".8"></path><path ref="{{ tf }}" d="" fill="#FF5C7A" stroke="#FF5C7A" stroke-width=".8"></path><g transform="translate(136 44) rotate(14) scale(1.7)"><path d="M1.9 .6C.9-.3-.6 .4-.5 1.8L.9 20.6c.1 1.6 2 2.3 3.1 1.1l4.6-4.9c.5-.5 1.1-.8 1.8-.8l6.7-.2c1.6 0 2.3-2 1.1-3.1Z" fill="#FF5C7A" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"></path></g></svg>
+<h2 style="margin: 16px 0 4px; font-size: 16px">滑过去</h2><p style="margin: 0; color: #41545B">两头慢、中间快，带一点弧。120 到 350 毫秒到位，绸带 260 毫秒内收回。</p></div>
+<div>
+<svg role="img" aria-label="按下时光标缩小，外面扩开一个圈" width="100%" viewBox="0 0 200 220" style="display: block; background: #EDF2F3; border-radius: 14px"><rect x="46" y="86" width="108" height="44" rx="11" fill="#2F6473"></rect><text x="100" y="113" text-anchor="middle" font-size="15" font-weight="600" fill="#FFFFFF">保存</text><circle cx="116" cy="108" r="26" fill="none" stroke="#FF5C7A" stroke-width="3" opacity=".55"></circle><circle cx="116" cy="108" r="15" fill="none" stroke="#FF5C7A" stroke-width="3"></circle><g transform="translate(116 108) scale(1.36)"><path d="M1.9 .6C.9-.3-.6 .4-.5 1.8L.9 20.6c.1 1.6 2 2.3 3.1 1.1l4.6-4.9c.5-.5 1.1-.8 1.8-.8l6.7-.2c1.6 0 2.3-2 1.1-3.1Z" fill="#FF5C7A" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round"></path></g></svg>
+<h2 style="margin: 16px 0 4px; font-size: 16px">按下</h2><p style="margin: 0; color: #41545B">缩到八成再弹回来，外面扩开一个圈。按元素时真鼠标不动，只看到它。</p></div>
+<div>
+<svg role="img" aria-label="拖着一个文件走的光标" width="100%" viewBox="0 0 200 220" style="display: block; background: #EDF2F3; border-radius: 14px"><g transform="translate(58 70)"><rect x="24" y="30" width="100" height="58" rx="10" fill="#FFFFFF" stroke="#9FB4BA"></rect><rect x="38" y="44" width="50" height="7" rx="3.5" fill="#C6D5D9"></rect><rect x="38" y="60" width="66" height="7" rx="3.5" fill="#DCE6E8"></rect><circle cx="4" cy="4" r="11" fill="none" stroke="#FF5C7A" stroke-width="3"></circle><g transform="scale(1.5)"><path d="M1.9 .6C.9-.3-.6 .4-.5 1.8L.9 20.6c.1 1.6 2 2.3 3.1 1.1l4.6-4.9c.5-.5 1.1-.8 1.8-.8l6.7-.2c1.6 0 2.3-2 1.1-3.1Z" fill="#FF5C7A" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"></path></g></g></svg>
+<h2 style="margin: 16px 0 4px; font-size: 16px">拎着走</h2><p style="margin: 0; color: #41545B">圈一直在，表示还按着。走直线，到终点停 80 毫秒再放手。</p></div>
+<div>
+<svg role="img" aria-label="打字时光标变成一根红色的竖线" width="100%" viewBox="0 0 200 220" style="display: block; background: #EDF2F3; border-radius: 14px"><rect x="24" y="84" width="152" height="46" rx="10" fill="#FFFFFF" stroke="#9FB4BA"></rect><text x="40" y="113" font-size="16" fill="#16262C">王老师</text><path ref="{{ cb }}" d="" fill="#FFD84D" stroke="#FFD84D" stroke-width=".6"></path><path ref="{{ cf }}" d="" fill="#FF5C7A" stroke="#FF5C7A" stroke-width=".6"></path><rect x="93" y="91" width="4.5" height="32" rx="2.25" fill="#FF5C7A"></rect></svg>
+<h2 style="margin: 16px 0 4px; font-size: 16px">打字</h2><p style="margin: 0; color: #41545B">收成一根竖线贴着插入点，顶上飘一小截绸带。焦点变了立刻停。</p></div>
+<div>
+<svg role="img" aria-label="用户的鼠标移过来，影子光标翻成黄色并缩小" width="100%" viewBox="0 0 200 220" style="display: block; background: #EDF2F3; border-radius: 14px"><g transform="translate(66 92) scale(1.02)" opacity=".95"><path d="M1.9 .6C.9-.3-.6 .4-.5 1.8L.9 20.6c.1 1.6 2 2.3 3.1 1.1l4.6-4.9c.5-.5 1.1-.8 1.8-.8l6.7-.2c1.6 0 2.3-2 1.1-3.1Z" fill="#FFD84D" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"></path></g><g transform="translate(108 74) scale(1.5)"><path d="M0 0V20L4.8 15.4L8 22.6L11 21.2L7.9 14.2H14.4Z" fill="#16262C" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round"></path></g></svg>
+<h2 style="margin: 16px 0 4px; font-size: 16px">让开</h2><p style="margin: 0; color: #41545B">你的鼠标一动，它当帧停手，翻成黄面缩回浮窗。你停 0.8 秒它再出来。</p></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview": {"width": 1180, "height": 440}}'>
+const LOOK = {
+  idle:   { amp: 4,  freq: .8,  sp: .22, turns: .16, roll: 0,  bias: 0,           half: 5 },
+  listen: { amp: 13, freq: 1.3, sp: 1.5, turns: .12, roll: 0,  bias: 0,           half: 5 },
+  think:  { amp: 4,  freq: 1,   sp: .5,  turns: 1.4, roll: .9, bias: 0,           half: 6 },
+  act:    { amp: 2,  freq: 1,   sp: 2,   turns: 0,   roll: 0,  bias: 0,           half: 2 },
+  yield:  { amp: 0,  freq: 1,   sp: 0,   turns: 0,   roll: 0,  bias: Math.PI,     half: 7 },
+  ask:    { amp: 0,  freq: 1,   sp: 0,   turns: 0,   roll: 0,  bias: 0,           half: 7 },
+  stop:   { amp: 0,  freq: 1,   sp: 0,   turns: 0,   roll: 0,  bias: Math.PI / 2, half: 7 },
+  done:   { amp: 9,  freq: 1,   sp: .7,  turns: 1,   roll: .3, bias: 0,           half: 6 }
+};
+const band = (at, n, half, angle) => {
+  let front = '', back = '', prev = null;
+  for (let i = 0; i <= n; i++) {
+    const u = i / n, p = at(u), q = at(Math.min(1, u + .02)), o = at(Math.max(0, u - .02));
+    let nx = -(q[1] - o[1]), ny = q[0] - o[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+    const c = Math.cos(angle(u)), h = Math.max(.7, half(u) * Math.abs(c));
+    const cur = { a: [p[0] + nx * h, p[1] + ny * h], b: [p[0] - nx * h, p[1] - ny * h], c };
+    if (prev) {
+      const f = (v) => v[0].toFixed(1) + ' ' + v[1].toFixed(1);
+      const quad = 'M' + f(prev.a) + 'L' + f(cur.a) + 'L' + f(cur.b) + 'L' + f(prev.b) + 'Z';
+      if (prev.c + cur.c >= 0) front += quad; else back += quad;
+    }
+    prev = cur;
+  }
+  return [front, back];
+};
+class Ribbon {
+  constructor(mode, box) { this.box = box || { x: 6, w: 72, y: 24, amp: 1, half: 1, n: 40 }; this.look = { ...LOOK[mode] }; this.wave = 0; this.phase = 0; this.f = (el) => { this.fe = el; this.draw(mode, 0); }; this.b = (el) => { this.be = el; this.draw(mode, 0); }; }
+  draw(mode, dt) {
+    if (!this.fe || !this.be) return;
+    const goal = LOOK[mode], L = this.look, k = 1 - Math.exp(-dt / 90), now = performance.now() / 1000;
+    for (const key in goal) L[key] += (goal[key] - L[key]) * k;
+    this.wave += L.sp * dt / 1000 * 6.283;
+    if (goal.roll) this.phase += L.roll * dt / 1000 * 6.283; else this.phase += (Math.round(this.phase / 6.283) * 6.283 - this.phase) * k;
+    const loud = mode === 'listen' ? .3 + .7 * Math.abs(Math.sin(now * 7.3) * Math.sin(now * 3.1 + 1)) : 1;
+    const B = this.box;
+    const at = (u) => [B.x + B.w * u, B.y + B.amp * L.amp * loud * Math.sin(6.283 * L.freq * u - this.wave) * (B.env || Math.sin(Math.PI * (.12 + .88 * u)))];
+    const [f, b] = band(at, B.n, (u) => B.half * L.half * (.55 + .45 * Math.sin(Math.PI * u)), (u) => L.bias + this.phase + L.turns * 6.283 * u);
+    this.fe.setAttribute('d', f); this.be.setAttribute('d', b);
+  }
+}
+class Moving extends DCLogic {
+  componentDidMount() {
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = () => { cancelAnimationFrame(this.raf); this.raf = 0; if (this.mq.matches) return this.frame(0, performance.now()); let last = performance.now(); const f = (n) => { this.raf = requestAnimationFrame(f); const dt = Math.min(50, n - last); last = n; this.frame(dt, n); }; this.raf = requestAnimationFrame(f); };
+    this.mq.addEventListener('change', this.onMq); this.onMq();
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); this.mq.removeEventListener('change', this.onMq); }
+}
+
+class Component extends Moving {
+  tf = (el) => { this.a = el; this.frame(0, 0); };
+  tb = (el) => { this.b = el; this.frame(0, 0); };
+  cf = (el) => { this.c = el; this.frame(0, 0); };
+  cb = (el) => { this.d = el; this.frame(0, 0); };
+  frame(dt, now) {
+    if (this.a && this.b) {
+      const at = (u) => [28 + 112 * u + 10 * Math.sin(u * 5.5 - now / 260) * u * (1 - u) * 3, 196 - 128 * u - 18 * Math.sin(Math.PI * u)];
+      const [f, b] = band(at, 50, (u) => 1.5 + 10 * Math.sin(Math.PI * Math.min(1, u * .95 + .05) / 1.35), (u) => (1 - u) * 6.6 + Math.sin(now / 400) * .25);
+      this.a.setAttribute('d', f); this.b.setAttribute('d', b);
+    }
+    if (this.c && this.d) {
+      const at = (u) => [96 + 40 * u, 98 + 6 * Math.sin(u * 5 - now / 200) * u];
+      const [f, b] = band(at, 26, (u) => 5 * (1 - u * .6), (u) => u * 4.4);
+      this.c.setAttribute('d', f); this.d.setAttribute('d', b);
+    }
+  }
+  renderVals() { return { tf: this.tf, tb: this.tb, cf: this.cf, cb: this.cb }; }
+}
+</script>
+</body>
+</html>

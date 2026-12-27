@@ -1,0 +1,17 @@
+.build/
+.swiftpm/
+*.xcodeproj/xcuserdata/
+DerivedData/
+.DS_Store
+dist/
+*.log.jsonl
+.env
+Spikes/out/*
+!Spikes/out/.keep
+# 签名用的是哪张证书，只在这台 Mac 上有用。
+.signing
+# 不是工程的东西，留在本机。
+.ccg/
+artifacts/
+generated_images/
+.claude/settings.local.json

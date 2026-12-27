@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>桌面上的样子</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0E5A6B}a:hover{color:#123C4A}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #FFD84D;outline-offset:2px}
+</style>
+</helmet>
+<div ref="{{ stageRef }}" onMouseMove="{{ onUserMove }}" style="position: relative; width: 1440px; height: 900px; overflow: hidden; background: #B9CDD2; color: #16262C; font-family: -apple-system, 'SF Pro Text', 'PingFang SC', 'Noto Sans SC', system-ui, sans-serif; font-size: 14px; line-height: 1.5">
+<svg aria-hidden="true" width="1440" height="900" viewBox="0 0 1440 900" style="position: absolute; inset: 0">
+<path d="M-40 720 C 320 560 520 940 900 760 S 1380 420 1500 520" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="22"></path>
+<path d="M-40 780 C 320 620 520 1000 900 820 S 1380 480 1500 580" fill="none" stroke="#123C4A" stroke-opacity=".1" stroke-width="10"></path>
+<circle cx="1330" cy="120" r="250" fill="none" stroke="#FFFFFF" stroke-opacity=".42" stroke-width="22"></circle>
+</svg>
+
+<div style="position: absolute; left: 0; top: 0; width: 1440px; height: 32px; box-sizing: border-box; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,.74); font-size: 13px">
+<div style="display: flex; gap: 20px"><b>信笺</b><span>文件</span><span>编辑</span><span>邮件</span><span>窗口</span></div>
+<div style="display: flex; gap: 16px; align-items: center">
+<svg role="img" aria-label="顺手的菜单栏图标" width="26" height="18" viewBox="0 0 26 18"><path d="M2 11 C6 2 10 2 13 9 S20 16 24 7" fill="none" stroke="#16262C" stroke-width="3.4" stroke-linecap="round"></path></svg>
+<span>周日 14:32</span></div>
+</div>
+
+<section aria-label="下载文件夹" style="position: absolute; left: 72px; top: 112px; width: 500px; height: 404px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 18px 44px rgba(11,39,48,.2); overflow: hidden">
+<div style="height: 48px; display: flex; align-items: center; justify-content: center; background: #EDF2F3; font-weight: 600">下载</div>
+<div style="height: 32px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; color: #55686F; font-size: 12px; border-bottom: 1px solid #E1E8EA"><span>名称</span><span>添加时间</span></div>
+<div style="height: 48px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; background: {{ rowBg }}"><span style="font-weight: 600">期末报告-终稿.pdf</span><span style="color: #55686F">今天 14:02</span></div>
+<div style="height: 48px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between"><span>讲义第 8 章.pdf</span><span style="color: #55686F">昨天</span></div>
+<div style="height: 48px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between"><span>选课表.xlsx</span><span style="color: #55686F">12月21日</span></div>
+<div style="height: 48px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between"><span>实验照片.zip</span><span style="color: #55686F">12月18日</span></div>
+<div style="height: 48px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between"><span>期末报告-草稿.pdf</span><span style="color: #55686F">12月15日</span></div>
+</section>
+
+<section aria-label="新邮件" style="position: absolute; left: 620px; top: 150px; width: 740px; height: 540px; background: #FFFFFF; border-radius: 12px; box-shadow: 0 26px 60px rgba(11,39,48,.26); overflow: hidden">
+<div style="position: relative; height: 56px; display: flex; align-items: center; justify-content: center; background: #EDF2F3; font-weight: 600">{{ mailTitle }}
+<button type="button" style="position: absolute; right: 16px; top: 6px; width: 84px; height: 44px; border: 0; border-radius: 9px; background: #2F6473; color: #FFFFFF; font-weight: 600">发送</button></div>
+<div style="height: 48px; margin: 0 24px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #E1E8EA"><span style="width: 52px; color: #55686F">收件人</span><span style="flex-grow: 1">{{ to }}</span></div>
+<div style="height: 48px; margin: 0 24px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #E1E8EA"><span style="width: 52px; color: #55686F">抄送</span><span style="flex-grow: 1">{{ cc }}</span></div>
+<div style="height: 48px; margin: 0 24px; display: flex; align-items: center; gap: 14px; border-bottom: 1px solid #E1E8EA"><span style="width: 52px; color: #55686F">主题</span><span style="flex-grow: 1">期末报告</span></div>
+<p style="margin: 22px 24px 0; line-height: 1.8">王老师您好：<br>附件是我的期末报告，麻烦您查收。</p>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 24px; height: 72px; box-sizing: border-box; border: 1.5px dashed #9FB4BA; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #55686F">
+<sc-if value="{{ attached }}" hint-placeholder-val="{{ false }}"><span style="padding: 10px 16px; border-radius: 8px; background: #E3ECEE; color: #16262C; font-weight: 600">期末报告-终稿.pdf</span></sc-if>
+<sc-if value="{{ notAttached }}" hint-placeholder-val="{{ true }}"><span>把附件拖到这里</span></sc-if>
+</div>
+</section>
+
+<svg aria-hidden="true" width="1440" height="900" viewBox="0 0 1440 900" style="position: absolute; inset: 0; pointer-events: none">
+<path ref="{{ trailBackRef }}" d="" fill="#FFD84D" stroke="#FFD84D" stroke-width=".8"></path>
+<path ref="{{ trailFrontRef }}" d="" fill="#FF5C7A" stroke="#FF5C7A" stroke-width=".8"></path>
+<circle ref="{{ ringRef }}" cx="0" cy="0" r="0" fill="none" stroke="#FF5C7A" stroke-width="3" opacity="0"></circle>
+<g ref="{{ ghostRef }}" opacity="0">
+<g ref="{{ tiltRef }}"><path ref="{{ ghostFillRef }}" d="M1.9 .6C.9-.3-.6 .4-.5 1.8L.9 20.6c.1 1.6 2 2.3 3.1 1.1l4.6-4.9c.5-.5 1.1-.8 1.8-.8l6.7-.2c1.6 0 2.3-2 1.1-3.1Z" fill="#FF5C7A" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round" style="filter: drop-shadow(0 3px 5px rgba(11,39,48,.35))"></path></g>
+<sc-if value="{{ carrying }}" hint-placeholder-val="{{ false }}"><g><rect x="22" y="26" width="132" height="26" rx="6" fill="#FFFFFF" stroke="#9FB4BA"></rect><text x="33" y="43" font-size="12" fill="#16262C">期末报告-终稿.pdf</text></g></sc-if>
+</g>
+</svg>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 36px; display: flex; justify-content: center; pointer-events: none">
+<section aria-label="顺手的状态浮窗" style="pointer-events: auto; width: 460px; box-sizing: border-box; padding: 10px; border-radius: 22px; background: #123C4A; color: #FFFFFF; box-shadow: 0 0 0 1px rgba(255,255,255,.2), 0 20px 48px rgba(9,32,40,.42)">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg aria-hidden="true" width="84" height="48" viewBox="0 0 84 48" style="flex: none"><path ref="{{ hudBackRef }}" d="" fill="#FFD84D" stroke="#FFD84D" stroke-width=".7"></path><path ref="{{ hudFrontRef }}" d="" fill="#FF5C7A" stroke="#FF5C7A" stroke-width=".7"></path></svg>
+<div aria-live="polite" style="flex-grow: 1; min-width: 0"><div style="font-size: 12px; font-weight: 600; color: {{ tagColor }}">{{ tag }}</div><div style="font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ line }}</div></div>
+<button type="button" onClick="{{ onStop }}" style="flex: none; min-width: 64px; height: 44px; padding: 0 14px; border: 0; border-radius: 13px; background: rgba(255,255,255,.14); color: #FFFFFF; font-weight: 600">{{ stopLabel }}</button>
+</div>
+<sc-if value="{{ asking }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 10px; padding: 14px; border-radius: 14px; background: #FFFFFF; color: #16262C">
+<div style="display: grid; grid-template-columns: 52px 1fr; row-gap: 4px"><span style="color: #55686F">要按</span><b style="font-weight: 600">“发送”，在信笺的“新邮件”窗口</b><span style="color: #55686F">内容</span><b style="font-weight: 600">发给王老师，抄送李老师，带 1 个附件</b></div>
+<div style="margin-top: 12px; display: flex; gap: 8px"><button type="button" onClick="{{ onAllow }}" style="flex: 1 1 0; height: 44px; border: 0; border-radius: 11px; background: #FF5C7A; color: #0B2730; font-weight: 700">发送</button><button type="button" onClick="{{ onDeny }}" style="flex: 1 1 0; height: 44px; border: 0; border-radius: 11px; background: #E3ECEE; color: #16262C; font-weight: 600">先不发</button></div>
+<p style="margin: 10px 0 0; font-size: 12px; color: #55686F">也可以直接说“可以”或者“不要”</p>
+</div>
+</sc-if>
+</section>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"speed":{"editor":"range","default":1,"min":0.3,"max":2,"step":0.1,"section":"手感"},"$preview":{"width":1440,"height":900}}'>
+const PERCH = [554, 822];
+const LOOK = {
+  idle:   { amp: 4,  freq: .8,  sp: .22, turns: .16, roll: 0,   bias: 0,           half: 5 },
+  listen: { amp: 13, freq: 1.3, sp: 1.5, turns: .12, roll: 0,   bias: 0,           half: 5 },
+  think:  { amp: 4,  freq: 1,   sp: .5,  turns: 1.4, roll: .9,  bias: 0,           half: 6 },
+  act:    { amp: 2,  freq: 1,   sp: 2,   turns: 0,   roll: 0,   bias: 0,           half: 2 },
+  yield:  { amp: 0,  freq: 1,   sp: 0,   turns: 0,   roll: 0,   bias: Math.PI,     half: 7 },
+  ask:    { amp: 0,  freq: 1,   sp: 0,   turns: 0,   roll: 0,   bias: 0,           half: 7 },
+  stop:   { amp: 0,  freq: 1,   sp: 0,   turns: 0,   roll: 0,   bias: Math.PI / 2, half: 7 },
+  done:   { amp: 9,  freq: 1,   sp: .7,  turns: 1,   roll: .3,  bias: 0,           half: 6 }
+};
+const TAG = { idle: '在这儿', listen: '在听', think: '在想', act: '在做', yield: '让给你了', ask: '等你点头', stop: '停了', done: '好了' };
+const RESET = { row: false, carrying: false, attached: false, to: '', cc: '', sent: false };
+const STEPS = [
+  { m: 'idle', t: 1500, line: '说一声就动手', set: RESET },
+  { m: 'listen', t: 2500, line: '“把下载里最新的 PDF 发给王老师”' },
+  { m: 'think', t: 1200, line: '找最新的那份 PDF' },
+  { m: 'act', line: '按住“期末报告-终稿.pdf”', at: [190, 216], w: 160, set: { row: true, carrying: true } },
+  { m: 'act', line: '拖进邮件当附件', at: [980, 630], w: 300, set: { carrying: false, attached: true } },
+  { m: 'act', line: '填收件人', at: [760, 230], w: 200, type: ['to', '王老师'] },
+  { m: 'act', line: '去点“发送”', at: [1302, 178], w: 84, cut: .52 },
+  { m: 'listen', t: 2100, line: '“等下，再抄送一份给李老师”', stay: true },
+  { m: 'think', t: 800, line: '先加抄送', stay: true },
+  { m: 'act', line: '填抄送', at: [760, 278], w: 200, type: ['cc', '李老师'] },
+  { m: 'ask', t: 8000, line: '要发出去吗？' },
+  { m: 'listen', t: 900, line: '“可以”' },
+  { m: 'act', line: '点“发送”', at: [1302, 178], w: 84, set: { sent: true } },
+  { m: 'done', t: 2600, line: '发好了' }
+];
+const jerk = (u) => u * u * u * (10 - 15 * u + 6 * u * u);
+
+class Component extends DCLogic {
+  state = { mode: 'idle', line: '说一声就动手', ...RESET };
+  stageRef = (el) => { this.stage = el; };
+  trailBackRef = (el) => { this.tb = el; };
+  trailFrontRef = (el) => { this.tf = el; };
+  hudBackRef = (el) => { this.hb = el; };
+  hudFrontRef = (el) => { this.hf = el; };
+  ghostRef = (el) => { this.ghost = el; };
+  ghostFillRef = (el) => { this.ghostFill = el; };
+  tiltRef = (el) => { this.tilt = el; };
+  ringRef = (el) => { this.ring = el; };
+
+  componentDidMount() {
+    this.look = { ...LOOK.idle }; this.wave = 0; this.rollPhase = 0;
+    this.pos = [...PERCH]; this.vis = 0; this.trail = []; this.lean = 0; this.press = 0; this.ringAge = 1;
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = () => (this.mq.matches ? this.still() : this.run());
+    this.mq.addEventListener('change', this.onMq);
+    this.enter(0); this.onMq();
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); this.mq.removeEventListener('change', this.onMq); }
+
+  still() {
+    cancelAnimationFrame(this.raf); this.raf = 0;
+    this.setState({ ...RESET, row: true, attached: true, to: '王老师', cc: '李老师', mode: 'ask', line: '要发出去吗？' });
+    this.look = { ...LOOK.ask }; this.drawHud();
+  }
+  run() { if (this.raf) return; this.last = performance.now(); const f = (n) => { this.raf = requestAnimationFrame(f); this.tick(n); }; this.raf = requestAnimationFrame(f); }
+
+  enter(i) {
+    this.i = i % STEPS.length; const s = STEPS[this.i];
+    this.t = 0; this.phase = 'go'; this.typed = 0;
+    if (s.at) this.plan(s);
+    this.setState({ mode: s.m, line: s.line, ...(s.at ? {} : s.set || {}) });
+  }
+  plan(s) {
+    this.from = [...this.pos]; const d = Math.hypot(s.at[0] - this.from[0], s.at[1] - this.from[1]);
+    const ms = Math.min(350, Math.max(120, 80 + 70 * Math.log2(d / s.w + 1)));
+    this.dur = ms / (this.props.speed || 1); this.mt = 0;
+    const dx = s.at[0] - this.from[0], dy = s.at[1] - this.from[1], arc = this.state.carrying ? 0 : Math.min(26, d * .05) * (dx >= 0 ? -1 : 1);
+    this.bow = d ? [-dy / d * arc, dx / d * arc] : [0, 0];
+  }
+
+  tick(now) {
+    const dt = Math.min(50, now - this.last); this.last = now;
+    const s = STEPS[this.i], mode = this.state.mode;
+    if (mode === 'yield' && now - this.userAt > 800) {
+      if (this.userPos) this.pos = [...this.userPos];
+      this.trail = []; this.plan(s); this.setState({ mode: 'act', line: s.line });
+    } else if (mode === 'act') this.act(s, dt);
+    else if (mode !== 'yield' && mode !== 'stop') { this.t += dt; if (this.t > s.t) this.enter(this.i + 1); }
+    this.drawHud(dt); this.drawGhost(dt, now);
+  }
+
+  act(s, dt) {
+    if (this.phase === 'go') {
+      this.mt += dt; const u = Math.min(1, this.mt / this.dur), k = jerk(u);
+      const q = 64 * Math.pow(u * (1 - u), 3);
+      this.pos = [this.from[0] + (s.at[0] - this.from[0]) * k + this.bow[0] * q, this.from[1] + (s.at[1] - this.from[1]) * k + this.bow[1] * q];
+      if (s.cut && u >= s.cut) return this.enter(this.i + 1);
+      if (u >= 1) { this.phase = 'press'; this.t = 0; this.press = 1; this.ringAge = 0; this.ringAt = [...s.at]; }
+    } else if (this.phase === 'press') {
+      this.t += dt; if (this.t > 70) { this.phase = 'after'; this.t = 0; if (s.set) this.setState(s.set); }
+    } else {
+      this.t += dt;
+      if (s.type) { const n = Math.min(s.type[1].length, Math.floor(this.t / 110)); if (n !== this.typed) { this.typed = n; this.setState({ [s.type[0]]: s.type[1].slice(0, n) }); } }
+      if (this.t > (s.type ? 900 : 620)) this.enter(this.i + 1);
+    }
+  }
+
+  band(at, n, half, angle) {
+    let front = '', back = '', prev = null;
+    for (let i = 0; i <= n; i++) {
+      const u = i / n, p = at(u), q = at(Math.min(1, u + .02)), o = at(Math.max(0, u - .02));
+      let nx = -(q[1] - o[1]), ny = q[0] - o[0]; const l = Math.hypot(nx, ny) || 1; nx /= l; ny /= l;
+      const c = Math.cos(angle(u)), h = Math.max(.7, half(u) * Math.abs(c));
+      const cur = { a: [p[0] + nx * h, p[1] + ny * h], b: [p[0] - nx * h, p[1] - ny * h], c };
+      if (prev) {
+        const f = (v) => v[0].toFixed(1) + ' ' + v[1].toFixed(1);
+        const quad = 'M' + f(prev.a) + 'L' + f(cur.a) + 'L' + f(cur.b) + 'L' + f(prev.b) + 'Z';
+        if (prev.c + cur.c >= 0) front += quad; else back += quad;
+      }
+      prev = cur;
+    }
+    return [front, back];
+  }
+
+  drawHud(dt = 16) {
+    if (!this.hf) return;
+    const goal = LOOK[this.state.mode], L = this.look, k = 1 - Math.exp(-dt / 90);
+    for (const key in goal) L[key] += (goal[key] - L[key]) * k;
+    this.wave += L.sp * dt / 1000 * 6.283;
+    if (goal.roll) this.rollPhase += L.roll * dt / 1000 * 6.283;
+    else this.rollPhase += (Math.round(this.rollPhase / 6.283) * 6.283 - this.rollPhase) * k;
+    const now = performance.now() / 1000;
+    const loud = this.state.mode === 'listen' ? .3 + .7 * Math.abs(Math.sin(now * 7.3) * Math.sin(now * 3.1 + 1)) : 1;
+    const at = (u) => [6 + 72 * u, 24 + L.amp * loud * Math.sin(6.283 * L.freq * u - this.wave) * Math.sin(Math.PI * (.12 + .88 * u))];
+    const [f, b] = this.band(at, 40, (u) => L.half * (.55 + .45 * Math.sin(Math.PI * u)), (u) => L.bias + this.rollPhase + L.turns * 6.283 * u);
+    this.hf.setAttribute('d', f); this.hb.setAttribute('d', b);
+  }
+
+  drawGhost(dt, now) {
+    if (!this.ghost) return;
+    const m = this.state.mode, stay = STEPS[this.i].stay, out = m === 'act' || (stay && m !== 'stop');
+    if (!out && m !== 'yield' && m !== 'stop' && this.vis > .02) {
+      const k = 1 - Math.exp(-dt / 70); this.pos = [this.pos[0] + (PERCH[0] - this.pos[0]) * k, this.pos[1] + (PERCH[1] - this.pos[1]) * k];
+    }
+    if (this.vis < .02 && !out) this.pos = [...PERCH];
+    this.vis += ((out ? 1 : 0) - this.vis) * (1 - Math.exp(-dt / (out ? 40 : 90)));
+    this.trail.push([this.pos[0], this.pos[1], now]); this.trail = this.trail.filter((p) => now - p[2] < 260);
+    const tr = this.trail, a = tr[0], z = tr[tr.length - 1], vx = tr.length > 2 ? z[0] - tr[tr.length - 3][0] : 0;
+    this.lean += (Math.max(-20, Math.min(20, vx * .35)) - this.lean) * .25; this.press *= Math.exp(-dt / 80);
+    const size = 1.3 * (1 - .2 * this.press) * (.5 + .5 * this.vis);
+    this.ghost.setAttribute('transform', 'translate(' + this.pos[0].toFixed(1) + ' ' + this.pos[1].toFixed(1) + ')');
+    this.tilt.setAttribute('transform', 'rotate(' + this.lean.toFixed(1) + ') scale(' + size.toFixed(3) + ')');
+    this.ghost.setAttribute('opacity', this.vis.toFixed(2)); this.ghostFill.setAttribute('fill', m === 'yield' ? '#FFD84D' : '#FF5C7A');
+    let f = '', b = '';
+    const far = Math.hypot(z[0] - a[0], z[1] - a[1]);
+    if (out && this.vis > .2 && tr.length > 3 && far > 14) {
+      const len = [0]; for (let i = 1; i < tr.length; i++) len.push(len[i - 1] + Math.hypot(tr[i][0] - tr[i - 1][0], tr[i][1] - tr[i - 1][1]));
+      const all = len[len.length - 1], n = [-(z[1] - a[1]) / far, (z[0] - a[0]) / far];
+      const at = (u) => {
+        const want = u * all; let i = 1; while (i < len.length - 1 && len[i] < want) i++;
+        const r = (want - len[i - 1]) / ((len[i] - len[i - 1]) || 1), sway = Math.min(18, all * .06) * Math.sin(u * 8 - now / 70) * u * (1 - u) * 3;
+        return [tr[i - 1][0] + (tr[i][0] - tr[i - 1][0]) * r + 6 + n[0] * sway, tr[i - 1][1] + (tr[i][1] - tr[i - 1][1]) * r + 12 + n[1] * sway];
+      };
+      [f, b] = this.band(at, 44, (u) => (1.5 + 8.5 * Math.sin(Math.PI * Math.min(1, u * .95 + .05) / 1.35)) * this.vis, (u) => (1 - u) * 6.6 + Math.sin(now / 160) * .25);
+    }
+    this.tf.setAttribute('d', f); this.tb.setAttribute('d', b);
+    this.ringAge = Math.min(1, this.ringAge + dt / 260);
+    if (this.ringAt) { this.ring.setAttribute('cx', this.ringAt[0]); this.ring.setAttribute('cy', this.ringAt[1]); }
+    this.ring.setAttribute('r', (6 + 20 * this.ringAge).toFixed(1)); this.ring.setAttribute('opacity', (1 - this.ringAge).toFixed(2));
+  }
+
+  onUserMove = (e) => {
+    const r = this.stage.getBoundingClientRect(), k = 1440 / r.width;
+    const p = [(e.clientX - r.left) * k, (e.clientY - r.top) * k], now = performance.now();
+    const moved = this.userPos ? Math.hypot(p[0] - this.userPos[0], p[1] - this.userPos[1]) : 0;
+    this.userPos = p; if (moved < 3 || !this.raf) return;
+    this.userAt = now;
+    if (this.state.mode === 'act') { this.phase = 'go'; this.setState({ mode: 'yield', line: '你先用，停手我再接着做' }); }
+  };
+  onStop = () => {
+    if (this.state.mode === 'stop') return this.enter(0);
+    const done = STEPS.slice(0, this.i).filter((x) => x.m === 'act' && !x.cut).length;
+    this.setState({ mode: 'stop', line: done ? '做到第 ' + done + ' 步，按住的都松开了' : '还没动手，什么都没变', carrying: false });
+  };
+  onAllow = () => this.enter(12);
+  onDeny = () => { this.i = 0; this.t = -2500; this.setState({ mode: 'idle', line: '好，先不发，邮件给你留着' }); };
+
+  renderVals() {
+    const s = this.state, m = s.mode;
+    return {
+      stageRef: this.stageRef, trailBackRef: this.trailBackRef, trailFrontRef: this.trailFrontRef, hudBackRef: this.hudBackRef, hudFrontRef: this.hudFrontRef,
+      ghostRef: this.ghostRef, ghostFillRef: this.ghostFillRef, tiltRef: this.tiltRef, ringRef: this.ringRef,
+      onUserMove: this.onUserMove, onStop: this.onStop, onAllow: this.onAllow, onDeny: this.onDeny,
+      tag: TAG[m], line: s.line, tagColor: m === 'yield' ? '#FFD84D' : '#FFA3B3', stopLabel: m === 'stop' ? '再来' : '停',
+      asking: m === 'ask', carrying: s.carrying, attached: s.attached, notAttached: !s.attached,
+      to: s.to, cc: s.cc, rowBg: s.row ? '#D8E6EA' : '#FFFFFF', mailTitle: s.sent ? '已发送' : '新邮件'
+    };
+  }
+}
+</script>
+</body>
+</html>
